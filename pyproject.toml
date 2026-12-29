@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-desk-local"
+version = "0.1.0"
+description = "A local-first, project-scoped research workspace"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Research Desk contributors"}]
+dependencies = ["python-docx==1.2.0"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Web Environment",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business",
+]
+
+[project.urls]
+Homepage = "https://github.com/Jeason-chen/research-desk"
+Issues = "https://github.com/Jeason-chen/research-desk/issues"
+
+[project.scripts]
+research-desk = "research_desk.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["research_desk*"]
+
+[tool.setuptools.package-data]
+research_desk = ["web/*"]
+
+[tool.ruff]
+line-length = 140

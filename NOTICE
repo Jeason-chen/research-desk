@@ -1,0 +1,8 @@
+Research Desk includes icons from Lucide Icons and Contributors.
+The Lucide icon subset in research_desk/web/icons.svg retains its ISC license
+notice inside the SVG file. See https://lucide.dev/license.
+
+The optional private-access gateway uses tailscale.com and its transitive Go
+modules. Those dependencies are downloaded by the Go toolchain and are not
+vendored in this repository. Their licenses remain with their respective
+authors. See gateway/go.mod and gateway/go.sum for exact versions.

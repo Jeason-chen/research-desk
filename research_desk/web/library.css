@@ -1,0 +1,200 @@
+#bar .tools:first-child {
+  flex-wrap: nowrap;
+}
+.shelves .tabs {
+  background: #e7edee;
+  gap: 2px;
+  max-width: 100%;
+}
+.shelves .tabs button {
+  font-size: 14px;
+  padding: 9px clamp(9px, 1vw, 18px);
+}
+.refpanel .hint {
+  margin: 5px 0 14px;
+}
+.refsearch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.refsearch label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  flex: 1 1 245px;
+  min-width: 0;
+  margin: 0;
+}
+.refsearch label svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+}
+.refsearch input,
+.refsearch select {
+  margin: 0;
+  height: 40px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.refsearch input {
+  padding-left: 36px;
+  width: 100%;
+}
+.refsearch select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 43%, var(--muted) 44% 60%, transparent 61%),
+    linear-gradient(-45deg, transparent 43%, var(--muted) 44% 60%, transparent 61%);
+  background-repeat: no-repeat;
+  background-position:
+    right 15px center,
+    right 10px center;
+  background-size: 5px 6px;
+  padding-right: 29px;
+  width: auto;
+  min-width: 0;
+  flex: 1 0 110px;
+  max-width: 146px;
+  text-overflow: ellipsis;
+}
+.refcount {
+  padding: 12px 0 8px;
+}
+.reading {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  padding: 22px 6px 20px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.refindex {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.9;
+}
+.reading h3 {
+  font-size: 17px;
+  line-height: 1.48;
+  margin: 7px 0 3px;
+  text-wrap: pretty;
+}
+.refby,
+.reading details {
+  font-size: 14px;
+  color: var(--muted);
+}
+.refuse {
+  font-size: 15px;
+  margin: 10px 0 6px;
+}
+.reading details {
+  margin: 6px 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+.reading details[open] {
+  background: var(--soft);
+  padding: 12px 16px;
+  border-radius: 9px;
+}
+.reading details p {
+  margin-top: 6px;
+  color: var(--ink);
+}
+.reading details summary {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+  cursor: pointer;
+  width: fit-content;
+}
+.refopts {
+  gap: 14px;
+  margin-top: 9px;
+}
+.refopts .textbtn:first-child {
+  background: var(--soft);
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-all;
+}
+.refopts .textbtn:last-child {
+  margin-left: auto;
+}
+.shelfnote {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding: 16px 4px;
+  overflow-wrap: anywhere;
+}
+.shelfnote:hover {
+  color: var(--accent);
+}
+.shelfnote svg {
+  color: var(--accent);
+  flex: none;
+}
+.shelfnote small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@media (max-width: 660px) {
+  .shelves .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+  .shelves .tabs button {
+    padding: 8px 0;
+    font-size: 12px;
+  }
+  .refsearch label {
+    flex-basis: 100%;
+  }
+  .refsearch select {
+    max-width: none;
+    flex-basis: 44%;
+    padding: 6px 27px 6px 8px;
+  }
+  .refcount .tools,
+  .refopts {
+    gap: 8px;
+  }
+  .reading {
+    display: block;
+    padding-right: 0;
+  }
+  .refopts .textbtn:last-child {
+    margin-left: 0;
+  }
+  .refindex {
+    display: none;
+  }
+  .reading h3 {
+    font-size: 16px;
+  }
+  .refpanel .btn {
+    font-size: 13px;
+  }
+}
+@media (max-width: 355px) {
+  .shelves .tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

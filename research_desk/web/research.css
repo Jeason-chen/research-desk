@@ -1,0 +1,83 @@
+.discuss { color:var(--dark); background:var(--soft); border-color:#c9e3dc }
+.stage-link { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--dark); margin:4px 24px 10px }
+.milestone-strip { display:flex; flex:1; gap:4px }
+.milestone-strip i { flex:1; height:6px; background:#e1e9eb; border-radius:10px }
+.milestone-strip .done { background:var(--accent) }
+.milestone-strip .active { background:#60c7ad }
+.milestone-strip .waiting { background:#eec681 }
+.progress-top { display:flex; padding:26px 32px; align-items:center; gap:22px; color:white; border-radius:16px;
+  background:radial-gradient(ellipse at 90% 10%,#17796900 39%,#90e5d526 39.2%,#14726300 39.6%),
+    radial-gradient(ellipse at 90% 10%,#187b6900 53%,#90e5d51a 53.3%,#14726300 53.8%),linear-gradient(120deg,#093b38,#117365) }
+.progress-top small,.progress-top span { color:#d2eee8; font-size:14px; line-height:1.8 }
+.progress-top h2 { font-size:clamp(22px,2vw,32px); margin:2px 0; overflow-wrap:anywhere }
+.progress-top .btn { margin-left:auto }
+.progress-ring { width:100px; aspect-ratio:1; position:relative; flex:none; border-radius:50%; display:grid; place-items:center;
+  background:conic-gradient(#96f1c8 var(--done),#ffffff2e 0) }
+.progress-ring b { display:grid; grid-auto-flow:column; align-items:baseline; align-content:center; justify-content:center; gap:3px; background:#0a4942; font-size:30px; width:88%; aspect-ratio:1; border-radius:50% }
+.flow-layout { display:grid; grid-template-columns:1.2fr 1fr; gap:var(--gap); align-items:start }
+.flow-side { display:grid; gap:var(--gap); min-width:0 }
+.flow-side .hint,.flow-side .links { margin-top:14px }
+.flow-side .match { line-height:1.65; overflow-wrap:anywhere }
+.flow-side .links button { height:auto; white-space:normal; padding-block:10px }
+.flow-nodes { display:grid; margin-top:14px; gap:5px }
+.stage-node { display:flex; position:relative; padding:13px; text-align:left; gap:16px; border-radius:12px; align-items:flex-start; width:100% }
+.stage-node.active { background:#eff9f6 }
+.stage-node:hover { background:#f1f6fa }
+.stage-node > svg { color:var(--muted); opacity:.7; margin-top:10px }
+.stage-node:not(:last-child)::before { content:''; position:absolute; width:2px; left:30px; top:48px; bottom:-20px; background:#e1e9eb }
+.stage-node.done::before { background:#94cfba }
+.node { display:grid; place-items:center; width:36px; height:36px; position:relative; background:#f1f4f6; color:var(--muted); flex:none; border-radius:50% }
+.active .node { color:white; background:var(--dark); box-shadow:0 0 0 5px #cdece3 }
+.done .node { background:#dcf4eb; color:var(--dark) }
+.waiting .node { background:#fff3de; color:#85520a }
+.node-info { flex:1; overflow-wrap:anywhere; padding:5px 0; line-height:1.6 }
+.node-info small { display:inline-block; margin-left:12px }
+.node-info>span { display:block; color:var(--muted); white-space:pre-wrap; font-size:14px; margin-top:4px }
+.chapter-strip { display:grid; grid-template-columns:repeat(9,1fr); gap:4px; margin:14px 0 7px }
+.chapter-strip button { border-radius:7px; padding-block:10px; font-size:14px; background:#f0f4f6 }
+.chapter-strip .written,.chapter-strip button:hover { background:var(--dark); color:white }
+.discussion-tip { background:var(--soft); color:var(--dark); padding:14px; line-height:1.8; border-radius:10px; font-size:14px }
+dialog.discussion { width:min(94vw,720px); max-height:92dvh }
+.discussion [hidden] { display:none !important }
+.discussion #extraMaterial { margin-top:10px }
+.discussion .row label { display:flex; flex-direction:row; align-items:center; gap:6px; margin:10px 0 }
+.discussion input[type='checkbox'] { width:17px;height:17px;accent-color:var(--accent) }
+.discussion .links { margin-top:14px; flex-wrap:wrap }
+.discussion textarea { font-size:15px; line-height:1.7; width:100% }
+#thread { max-height:25vh; overflow:auto; margin-top:10px }
+#thread:empty { display:none }
+#thread p,#historyText { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; line-height:1.7; font-size:15px; border-radius:14px; padding:12px 16px; margin:5px 0; max-width:92% }
+#thread .ask { background:var(--dark); color:white; margin-left:auto }
+#thread .answer,#historyText { background:var(--bg) }
+#statusLine { color:#7b4b0f; font-size:14px; line-height:1.7 }
+#proposed { padding-top:14px; border-top:1px solid var(--line); margin-top:12px }
+#proposed summary { cursor:pointer; color:var(--dark); font-weight:600 }
+@media (prefers-reduced-motion:no-preference) {
+  .flow-nodes,.progress-ring,dialog.discussion[open] { animation:arrive .3s ease-out }
+  @keyframes arrive { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:translateY(0) } }
+}
+@media (max-width:1080px) { .flow-layout { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:675px) {
+  .progress-top { padding:16px; gap:14px; flex-wrap:wrap }
+  .progress-top>div:nth-child(2) { flex:1; min-width:165px }
+  .progress-ring { width:76px }
+  .progress-top .btn { width:100% }
+  .stage-node { padding:12px 3px; gap:12px }
+  .stage-node:not(:last-child)::before { left:20px }
+  #bar .tools { gap:6px }
+  #bar .discuss { padding:0 9px; font-size:13px }
+  #bar .discuss svg { display:none }
+  .stage-link { margin-inline:16px }
+}
+.prose figure { margin:20px 0; text-align:center }
+.prose figcaption { color:var(--muted); font-size:14px; margin-top:8px }
+.docrow>div.tools { flex:none }
+.softbox { margin:12px 0; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--bg) }
+.softbox label { display:flex; flex-direction:row; align-items:center; gap:8px; margin:0 0 8px }
+.softbox input[type='checkbox'] { width:18px; height:18px; accent-color:var(--accent) }
+#reviewForm textarea { width:100% }
+@media (max-width:675px) {
+  .docrow { align-items:flex-start; flex-wrap:wrap }
+  .docrow>button:first-child { min-width:0; flex:1 }
+  .docrow>div.tools { width:100%; justify-content:flex-end }
+}
